@@ -1,56 +1,41 @@
-# Welcome to your Expo app 👋
+# ExamenProgramacionII
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Aplicación móvil desarrollada con React Native, Expo y TypeScript como parte del examen de Programación II.
 
-## Get started
+## Estudiante
 
-1. Install dependencies
+Eduardo [tu apellido]
+Ingeniería en Sistemas — Programación II
 
-   ```bash
+## Descripción
+
+La aplicación está organizada en tres pestañas, cada una con una función distinta:
+
+- Inicio: muestra el nombre de la aplicación y un contador. El contador se maneja con useState y aumenta cada vez que se presiona el botón.
+- Estudiantes: muestra una lista con cuatro estudiantes y permite agregar nuevos mediante un botón. La lista también se maneja con useState.
+- Estadísticas: muestra la cantidad total de estudiantes registrados en ese momento.
+
+Las pestañas de Estudiantes y Estadísticas comparten la misma lista, así que cuando se agrega un estudiante, el conteo se actualiza automáticamente.
+
+## Tecnologías utilizadas
+
+- React Native con Expo
+- TypeScript
+- Expo Router para la navegación entre pestañas
+
+## Cómo ejecutar el proyecto
+
+1. Clonar el repositorio y entrar a la carpeta del proyecto.
+2. Instalar las dependencias:
+
    npm install
-   ```
 
-2. Start the app
+3. Iniciar la aplicación:
 
-   ```bash
-   npx expo start
-   ```
+   npm run web
 
-In the output, you'll find options to open the app in a
+4. Abrir el navegador en la dirección http://localhost:8081
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+## Estructura del proyecto
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
-
-```bash
-npm run reset-project
-```
-
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
-
-### Other setup steps
-
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
-
-## Learn more
-
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+Las pantallas están en la carpeta src/app (una por cada pestaña) y el estado compartido de los estudiantes está en src/context.

@@ -1,18 +1,22 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from 'expo-router';
-import * as SplashScreen from 'expo-splash-screen';
-import { useColorScheme } from 'react-native';
-
-import { AnimatedSplashOverlay } from '@/components/animated-icon';
-import AppTabs from '@/components/app-tabs';
-
-SplashScreen.preventAutoHideAsync();
+import { Tabs } from "expo-router";
+import { StudentsProvider } from "../context/StudentsContext";
 
 export default function TabLayout() {
-  const colorScheme = useColorScheme();
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <AnimatedSplashOverlay />
-      <AppTabs />
-    </ThemeProvider>
+    // El provider envuelve TODO para que las 3 tabs compartan la lista de estudiantes.
+    <StudentsProvider>
+      <Tabs
+        screenOptions={{
+          tabBarActiveTintColor: "#2563EB",
+          headerStyle: { backgroundColor: "#2563EB" },
+          headerTintColor: "#FFFFFF",
+        }}
+      >
+        {/* Cada Screen apunta a un archivo dentro de src/app/ */}
+        <Tabs.Screen name="index" options={{ title: "Inicio" }} />
+        <Tabs.Screen name="estudiantes" options={{ title: "Estudiantes" }} />
+        <Tabs.Screen name="estadisticas" options={{ title: "Estadísticas" }} />
+      </Tabs>
+    </StudentsProvider>
   );
 }
